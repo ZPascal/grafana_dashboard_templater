@@ -1,0 +1,26 @@
+site_name: Grafana Dashboard Templater
+site_description: A Grafana dashboard templater
+site_url: https://github.com/ZPascal/grafana_dashboard_templater
+repo_url: https://github.com/ZPascal/grafana_dashboard_templater
+repo_name: grafana_dashboard_templater
+
+theme:
+  name: material
+  palette:
+    scheme: default
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+  - Home: index.md
+  - Templates: templates.md
+  - API Reference:
+      - Dashboard: api/dashboard.md
+      - Model: api/model.md
+
+markdown_extensions:
+  - admonition
+  - tables
+
+plugins:
+  - search

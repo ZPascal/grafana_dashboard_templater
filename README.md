@@ -21,15 +21,21 @@ dashboard-templates <- Folder of the dashboard templates
 ## Example
 
 ```python
+import os
+
 from grafana_dashboard.model import Model
 from grafana_dashboard.dashboard import Dashboard
 
-dashboard_model: Model = Model(dashboard_templates_path="./dashboard-templates", dashboard_type="database",
+# The template path must be absolute
+dashboard_model: Model = Model(dashboard_templates_path=os.path.abspath("dashboard-templates"), dashboard_type="database",
                                dashboard_name="postgresql", dashboard_version="v13")
 
 dashboard: Dashboard = Dashboard(dashboard_model)
 dashboard_json = dashboard.get_dashboard_json(template_values={"app_name": "PostgreSQL", "prometheus_name": "k8s-sonarqube-postgresql"})
 ```
+
+## Documentation
+See the [documentation](https://zpascal.github.io/grafana_dashboard_templater/) for usage details and how to write your own templates.
 
 ## Contribution
 If you would like to contribute something, have an improvement request, or want to make a change inside the code, please open a pull request.

@@ -2334,7 +2334,7 @@
         "uid": null
       },
       "decimals": 2,
-      "description": "**Top Command Counters**\n\nThe Com_{{xxx}} statement counter variables indicate the number of times each xxx statement has been executed. There is one status variable for each type of statement. For example, Com_delete and Com_update count [``DELETE``](https://dev.mysql.com/doc/refman/5.7/en/delete.html) and [``UPDATE``](https://dev.mysql.com/doc/refman/5.7/en/update.html) statements, respectively. Com_delete_multi and Com_update_multi are similar but apply to [``DELETE``](https://dev.mysql.com/doc/refman/5.7/en/delete.html) and [``UPDATE``](https://dev.mysql.com/doc/refman/5.7/en/update.html) statements that use multiple-table syntax.",
+      "description": "**Top Command Counters**\n\nThe Com_{{ '{{xxx}}' }} statement counter variables indicate the number of times each xxx statement has been executed. There is one status variable for each type of statement. For example, Com_delete and Com_update count [``DELETE``](https://dev.mysql.com/doc/refman/5.7/en/delete.html) and [``UPDATE``](https://dev.mysql.com/doc/refman/5.7/en/update.html) statements, respectively. Com_delete_multi and Com_update_multi are similar but apply to [``DELETE``](https://dev.mysql.com/doc/refman/5.7/en/delete.html) and [``UPDATE``](https://dev.mysql.com/doc/refman/5.7/en/update.html) statements that use multiple-table syntax.",
       "editable": true,
       "error": false,
       "fill": 2,
@@ -2393,7 +2393,7 @@
           "hide": false,
           "interval": "$interval",
           "intervalFactor": 1,
-          "legendFormat": "Com_{{ command }}",
+          "legendFormat": "Com_{{ '{{ command }}' }}",
           "metric": "",
           "refId": "B",
           "step": 20
@@ -2442,7 +2442,7 @@
         "uid": null
       },
       "decimals": 2,
-      "description": "**Top Command Counters Hourly**\n\nThe Com_{{xxx}} statement counter variables indicate the number of times each xxx statement has been executed. There is one status variable for each type of statement. For example, Com_delete and Com_update count [``DELETE``](https://dev.mysql.com/doc/refman/5.7/en/delete.html) and [``UPDATE``](https://dev.mysql.com/doc/refman/5.7/en/update.html) statements, respectively. Com_delete_multi and Com_update_multi are similar but apply to [``DELETE``](https://dev.mysql.com/doc/refman/5.7/en/delete.html) and [``UPDATE``](https://dev.mysql.com/doc/refman/5.7/en/update.html) statements that use multiple-table syntax.",
+      "description": "**Top Command Counters Hourly**\n\nThe Com_{{ '{{xxx}}' }} statement counter variables indicate the number of times each xxx statement has been executed. There is one status variable for each type of statement. For example, Com_delete and Com_update count [``DELETE``](https://dev.mysql.com/doc/refman/5.7/en/delete.html) and [``UPDATE``](https://dev.mysql.com/doc/refman/5.7/en/update.html) statements, respectively. Com_delete_multi and Com_update_multi are similar but apply to [``DELETE``](https://dev.mysql.com/doc/refman/5.7/en/delete.html) and [``UPDATE``](https://dev.mysql.com/doc/refman/5.7/en/update.html) statements that use multiple-table syntax.",
       "editable": true,
       "error": false,
       "fill": 6,
@@ -2498,7 +2498,7 @@
           "format": "time_series",
           "interval": "1h",
           "intervalFactor": 1,
-          "legendFormat": "Com_{{ command }}",
+          "legendFormat": "Com_{{ '{{ command }}' }}",
           "metric": "",
           "refId": "A",
           "step": 3600
@@ -2605,7 +2605,7 @@
           "format": "time_series",
           "interval": "$interval",
           "intervalFactor": 1,
-          "legendFormat": "{{ handler }}",
+          "legendFormat": "{{ '{{ handler }}' }}",
           "metric": "",
           "refId": "J",
           "step": 20
@@ -2709,7 +2709,7 @@
           "expr": "rate(mysql_global_status_handlers_total{instance=\"$host\", job=\"$job_name\", handler=~\"commit|rollback|savepoint.*|prepare\"}[$interval]) or irate(mysql_global_status_handlers_total{instance=\"$host\", job=\"$job_name\", handler=~\"commit|rollback|savepoint.*|prepare\"}[5m])",
           "interval": "$interval",
           "intervalFactor": 1,
-          "legendFormat": "{{ handler }}",
+          "legendFormat": "{{ '{{ handler }}' }}",
           "metric": "",
           "refId": "A",
           "step": 20
@@ -2844,7 +2844,7 @@
           "expr": "mysql_info_schema_processlist_threads{instance=\"$host\", job=\"$job_name\"}",
           "interval": "$interval",
           "intervalFactor": 1,
-          "legendFormat": "{{ state }}",
+          "legendFormat": "{{ '{{ state }}' }}",
           "metric": "",
           "range": true,
           "refId": "A",
@@ -2919,7 +2919,7 @@
           "expr": "topk(5, avg_over_time(mysql_info_schema_processlist_threads{instance=\"$host\", job=\"$job_name\"}[1h]))",
           "interval": "$interval",
           "intervalFactor": 1,
-          "legendFormat": "{{ state }}",
+          "legendFormat": "{{ '{{ state }}' }}",
           "metric": "",
           "refId": "A",
           "step": 3600
