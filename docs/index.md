@@ -49,8 +49,24 @@ renders it with `template_values`, and parses the result as JSON.
 | Situation | Result |
 | --- | --- |
 | Template file not found | raises `jinja2.TemplateNotFound` |
+| Template uses a variable missing from `template_values` | raises `jinja2.UndefinedError` (see [Strict mode](#strict-mode)) |
 | Rendered template is not valid JSON | raises `ValueError` (`json.JSONDecodeError`) |
 | `template_values` is empty | logs an error and exits the process (`sys.exit(1)`) |
+
+## Strict mode
+
+By default, `Dashboard` is strict: if the template uses a variable that isn't in
+`template_values`, rendering fails with `jinja2.UndefinedError` naming the
+variable. This catches typos and forgotten values (e.g. an empty Prometheus
+`job`), as well as Grafana placeholders that weren't escaped (see
+[Templates](templates.md#writing-your-own)).
+
+To render missing variables as empty strings instead, which was the behaviour
+before version 1.1.0, pass `strict=False`:
+
+```python
+Dashboard(model, strict=False)
+```
 
 ## Next steps
 

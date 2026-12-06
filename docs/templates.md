@@ -51,6 +51,9 @@ Any key you pass in `template_values` is available in the template, and all
 work.
 
 !!! note "Grafana's own `{{ }}` placeholders"
-    Grafana uses `{{ ... }}` too, for example in `legendFormat`. Jinja2 renders
-    those as well, usually to an empty string. To keep one literal, escape it:
-    `{{ '{{instance}}' }}` or wrap the section in `{% raw %}…{% endraw %}`.
+    Grafana uses `{{ ... }}` too, for example in `legendFormat`. Jinja2 treats
+    those as template variables as well, so they must be escaped to reach
+    Grafana: `{{ '{{instance}}' }}`, or wrap the section in
+    `{% raw %}…{% endraw %}`. In [strict mode](index.md#strict-mode) (the
+    default), an unescaped placeholder raises `jinja2.UndefinedError`, so you
+    can't miss one. With `strict=False` it silently renders as an empty string.

@@ -24,11 +24,14 @@ Template the selected dashboard and return it as a dict.
 **Arguments**:
 
 - `dashboard_model` _Model_ - Inject a dashboard object that includes all necessary values and information
+- `strict` _bool_ - Raise an error if the template uses a variable that is not in the template values,
+  instead of rendering it as an empty string (default True)
   
 
 **Attributes**:
 
 - `dashboard_model` _Model_ - This is where we store the model
+- `strict` _bool_ - This is where we store whether undefined template variables raise an error
 - `logging` _logging.Logger_ - This is where we store the logger
 
 <a id="grafana_dashboard.dashboard.Dashboard.__init__"></a>
@@ -36,7 +39,7 @@ Template the selected dashboard and return it as a dict.
 #### \_\_init\_\_
 
 ```python
-def __init__(dashboard_model: Model)
+def __init__(dashboard_model: Model, strict: bool = True)
 ```
 
 Initialize the Dashboard with a model.
@@ -59,6 +62,7 @@ Template the selected dashboard and return it as a dictionary.
 **Raises**:
 
 - `jinja2.TemplateNotFound` - Jinja2 template not found
+- `jinja2.UndefinedError` - The template uses a variable that is not in the template values (strict mode only)
   
 
 **Returns**:
