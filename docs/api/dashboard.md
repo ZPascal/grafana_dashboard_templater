@@ -2,11 +2,14 @@
 
 * [grafana\_dashboard.dashboard](#grafana_dashboard.dashboard)
   * [Dashboard](#grafana_dashboard.dashboard.Dashboard)
+    * [\_\_init\_\_](#grafana_dashboard.dashboard.Dashboard.__init__)
     * [get\_dashboard\_json](#grafana_dashboard.dashboard.Dashboard.get_dashboard_json)
 
 <a id="grafana_dashboard.dashboard"></a>
 
 # grafana\_dashboard.dashboard
+
+Dashboard templating module.
 
 <a id="grafana_dashboard.dashboard.Dashboard"></a>
 
@@ -16,7 +19,7 @@
 class Dashboard()
 ```
 
-The class includes all necessary methods to template the selected dashboard and return it as a dict
+Template the selected dashboard and return it as a dict.
 
 **Arguments**:
 
@@ -28,6 +31,16 @@ The class includes all necessary methods to template the selected dashboard and 
 - `dashboard_model` _Model_ - This is where we store the model
 - `logging` _logging.Logger_ - This is where we store the logger
 
+<a id="grafana_dashboard.dashboard.Dashboard.__init__"></a>
+
+#### \_\_init\_\_
+
+```python
+def __init__(dashboard_model: Model)
+```
+
+Initialize the Dashboard with a model.
+
 <a id="grafana_dashboard.dashboard.Dashboard.get_dashboard_json"></a>
 
 #### get\_dashboard\_json
@@ -36,7 +49,7 @@ The class includes all necessary methods to template the selected dashboard and 
 def get_dashboard_json(template_values: Dict) -> Dict
 ```
 
-The method includes a functionality to template the selected dashboard and return the corresponding dashboard as dictionary
+Template the selected dashboard and return it as a dictionary.
 
 **Arguments**:
 

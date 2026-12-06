@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: [ '3.10' ]
+        python-version: [ '3.10', '3.11', '3.12', '3.13', '3.14' ]
 
     steps:
       - uses: actions/checkout@v7
@@ -20,10 +20,14 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           architecture: x64
-          cache: 'pip'
 
-      - name: Install the requirements
-        run: pip install -r requirements.txt
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install the project
+        run: uv pip install --system .
 
       - name: Execute the unittests
         run: python3 -m unittest discover tests
@@ -43,16 +47,17 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           architecture: x64
-          cache: 'pip'
 
-      - name: Install the requirements
-        run: pip install -r requirements.txt
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install the linting tooling
+        run: uv pip install --system --group lint
 
       - name: Execute the linting checks
-        uses: reviewdog/action-flake8@v3.15.2
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          flake8_args: --config=.flake8
+        run: ruff check .
 
   coverage:
     runs-on: ubuntu-latest
@@ -66,19 +71,24 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+          ref: ${{ github.head_ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           architecture: x64
-          cache: 'pip'
 
-      - name: Install the requirements
-        run: pip install -r requirements.txt && pip install pytest pytest-cov coverage-badge
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install the project and test tooling
+        run: uv pip install --system . --group test
 
       - name: Generate the coverage report
-        run: export PYTHONPATH=$PWD && pytest --junitxml=pytest.xml --cov=. tests/ | tee pytest-coverage.txt
+        run: pytest --junitxml=pytest.xml --cov | tee pytest-coverage.txt
 
       - name: Execute the coverage checks
         uses: MishaKav/pytest-coverage-comment@v1.13.1
@@ -93,11 +103,11 @@ jobs:
         run: coverage-badge -f -o docs/coverage.svg
 
       - name: Check changed files
-        uses: tj-actions/verify-changed-files@v20
         id: verify-changed-files
+        uses: ZPascal/check-changed-files-action@v1
         with:
-          files: |
-            docs
+          checked_location: 'docs'
+          git_location: './'
 
       - name: Commit files
         if: steps.verify-changed-files.outputs.files_changed == 'true'
@@ -113,7 +123,6 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           branch: ${{ github.head_ref }}
-          force: true
 
   documentation:
     runs-on: ubuntu-latest
@@ -126,26 +135,37 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+          ref: ${{ github.head_ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           architecture: x64
-          cache: 'pip'
 
-      - name: Install the requirements
-        run: pip install pydoc-markdown==4.8.2 mkdocs mkdocs-material
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
 
-      - name: Generate documentation
-        run: pydoc-markdown && rm -rf docs/content && mv build/docs/* docs
+      - name: Install the documentation tooling
+        run: uv pip install --system --group docs
+
+      - name: Generate API documentation
+        run: pydoc-markdown
+
+      - name: Copy API documentation to docs/api
+        run: cp build/docs/content/grafana_dashboard/*.md docs/api/
+
+      - name: Build documentation site
+        run: mkdocs build
 
       - name: Check changed files
-        uses: tj-actions/verify-changed-files@v20
         id: verify-changed-files
+        uses: ZPascal/check-changed-files-action@v1
         with:
-          files: |
-            docs
+          checked_location: 'docs'
+          git_location: './'
 
       - name: Commit files
         if: steps.verify-changed-files.outputs.files_changed == 'true'
