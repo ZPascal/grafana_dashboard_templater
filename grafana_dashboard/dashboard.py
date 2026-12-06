@@ -16,16 +16,20 @@ class Dashboard:
 
     Args:
         dashboard_model (Model): Inject a dashboard object that includes all necessary values and information
+        strict (bool): Raise an error if the template uses a variable that is not in the template values,
+            instead of rendering it as an empty string (default True)
 
     Attributes:
         dashboard_model (Model): This is where we store the model
+        strict (bool): This is where we store whether undefined template variables raise an error
         logging (logging.Logger): This is where we store the logger
 
     """
 
-    def __init__(self, dashboard_model: Model):
+    def __init__(self, dashboard_model: Model, strict: bool = True):
         """Initialize the Dashboard with a model."""
         self.dashboard_model = dashboard_model
+        self.strict = strict
         self.logging = logging.Logger
 
     def get_dashboard_json(self, template_values: Dict) -> Dict:
@@ -36,12 +40,16 @@ class Dashboard:
 
         Raises:
             jinja2.TemplateNotFound: Jinja2 template not found
+            jinja2.UndefinedError: The template uses a variable that is not in the template values (strict mode only)
 
         Returns:
             json_dashboard (Dict): Returns the dashboard as dict
 
         """
-        env = jinja2.Environment(loader=jinja2.FileSystemLoader("/"))
+        env = jinja2.Environment(
+            loader=jinja2.FileSystemLoader("/"),
+            undefined=jinja2.StrictUndefined if self.strict else jinja2.Undefined,
+        )
 
         try:
             logging.info("Load the config template.")
@@ -77,6 +85,7 @@ class Dashboard:
             FileNotFoundError: The corresponding temporary file is not available
             ValueError: There is an error inside the values
             AttributeError: You missed to add a specific attribute
+            jinja2.UndefinedError: The template uses a variable that is not in the template values (strict mode only)
 
         Returns:
             None
@@ -88,6 +97,12 @@ class Dashboard:
             fw.close()
         except (FileNotFoundError, ValueError, AttributeError) as e:
             logging.error(f"Please, check the error: {e} .")
+            raise e
+        except jinja2.UndefinedError as e:
+            logging.error(
+                f"Missing template value: {e} . Pass it in the template values, or escape it if it "
+                "is a Grafana placeholder, e.g. {{ '{{ label }}' }} ."
+            )
             raise e
 
     @staticmethod

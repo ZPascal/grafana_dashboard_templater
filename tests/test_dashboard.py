@@ -93,3 +93,39 @@ class DashboardTestCase(TestCase):
 
         with self.assertRaises(FileNotFoundError):
             test_dashboard._Dashboard__get_dashboard_json("/tmp/dashboard1.json")
+
+    def test_dashboard_strict_by_default(self):
+        test_dashboard: Dashboard = Dashboard(Model("test1", "test2", "test3", "test4"))
+
+        self.assertTrue(test_dashboard.strict)
+
+    def test_get_dashboard_json_strict_missing_value_error(self):
+        template_path: str = DashboardTestCase._get_path_name()
+        test_model: Model = Model(template_path, "database", "postgresql", "v13")
+        test_dashboard: Dashboard = Dashboard(test_model)
+
+        with self.assertRaisesRegex(jinja2.UndefinedError, "'prometheus_name' is undefined"):
+            test_dashboard.get_dashboard_json({"app_name": "test"})
+
+    def test_get_dashboard_json_non_strict_missing_value_renders_empty(self):
+        template_path: str = DashboardTestCase._get_path_name()
+        test_model: Model = Model(template_path, "database", "postgresql", "v13")
+        test_dashboard: Dashboard = Dashboard(test_model, strict=False)
+
+        dashboard = test_dashboard.get_dashboard_json({"app_name": "test"})
+
+        self.assertFalse(test_dashboard.strict)
+        self.assertEqual(
+            'label_values(up{job=""},instance)',
+            dashboard["templating"]["list"][0]["definition"],
+        )
+
+    def test_get_dashboard_json_strict_bundled_templates(self):
+        template_path: str = DashboardTestCase._get_path_name()
+        for name, version in (("postgresql", "v13"), ("mariadb", "v10"), ("redis", "v7")):
+            with self.subTest(template=name):
+                test_dashboard: Dashboard = Dashboard(Model(template_path, "database", name, version))
+                dashboard = test_dashboard.get_dashboard_json(
+                    {"app_name": "test", "prometheus_name": "test_name"}
+                )
+                self.assertIn("Test", dashboard["title"])
