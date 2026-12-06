@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "grafana-dashboard-templater"
-version = "1.0.3"
+version = "1.1.0"
 authors = [
     { name = "Pascal Zimmermann", email = "info@theiotstudio.com" },
 ]
